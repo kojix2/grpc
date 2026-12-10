@@ -57,7 +57,7 @@ jobs:
 
       - name: Install libnghttp2 (Ubuntu)
         if: runner.os == 'Linux'
-        run: sudo apt-get install -y libnghttp2-dev
+        run: sudo apt-get update && sudo apt-get install -y libnghttp2-dev
 
       - name: Install libnghttp2 (macOS)
         if: runner.os == 'macOS'
@@ -106,7 +106,7 @@ jobs:
 
       - name: Install libnghttp2 (Ubuntu)
         if: runner.os == 'Linux'
-        run: sudo apt-get install -y libnghttp2-dev
+        run: sudo apt-get update && sudo apt-get install -y libnghttp2-dev
 
       - name: Install libnghttp2 (macOS)
         if: runner.os == 'macOS'
@@ -152,7 +152,7 @@ jobs:
           crystal: latest
 
       - name: Install libnghttp2 (Ubuntu)
-        run: sudo apt-get install -y libnghttp2-dev
+        run: sudo apt-get update && sudo apt-get install -y libnghttp2-dev
 
       - name: Start GripMock
         run: |
