@@ -489,6 +489,25 @@ module GRPC
       @target_authority : String
       @draining = false
 
+      private def connect_tcp(host : String, port : Int32, timeout : Time::Span) : TCPSocket
+        {% if flag?(:win32) %}
+          if host.downcase == "localhost"
+            # Windows can wait for the entire connect timeout on a refused
+            # IPv6 loopback connection. Give IPv4 and IPv6 separate attempts
+            # within the same budget and keep localhost as the TLS identity.
+            deadline = Time.instant + timeout
+            begin
+              return TCPSocket.new("127.0.0.1", port, connect_timeout: Math.min(timeout / 2, 100.milliseconds))
+            rescue IO::Error
+              remaining = deadline - Time.instant
+              raise ConnectionError.new("loopback connection timed out") if remaining <= Time::Span.zero
+              return TCPSocket.new("::1", port, connect_timeout: remaining)
+            end
+          end
+        {% end %}
+        TCPSocket.new(host, port, dns_timeout: timeout, connect_timeout: timeout)
+      end
+
       def accepting_new_calls? : Bool
         !closed? && !@draining
       end
@@ -499,7 +518,7 @@ module GRPC
         connect_timeout = endpoint_config.connect_timeout || DEFAULT_CONNECT_TIMEOUT
         started = Time.instant
         socket_host = Endpoint.socket_host(host)
-        tcp = TCPSocket.new(socket_host, port, dns_timeout: connect_timeout, connect_timeout: connect_timeout)
+        tcp = connect_tcp(socket_host, port, connect_timeout)
         tcp.tcp_nodelay = true
         apply_keepalive_options(tcp, endpoint_config)
         peer = tcp.remote_address.to_s rescue "#{host}:#{port}"
