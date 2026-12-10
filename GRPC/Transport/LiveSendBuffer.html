@@ -704,7 +704,7 @@ always release @lsb_mutex before the caller acquires the connection @mutex
   </h2>
   
     
-      <a href="https://github.com/kojix2/grpc/blob/aaa2eed7c26edbfc3239c9a84f660311235bfdce/src/grpc/transport/http2_client_connection.cr#L266" target="_blank">
+      <a href="https://github.com/kojix2/grpc/blob/f0ce5f254fea24febfb147c30ffe5af8f978da96/src/grpc/transport/http2_client_connection.cr#L266" target="_blank">
         grpc/transport/http2_client_connection.cr
       </a>
     
@@ -772,7 +772,7 @@ always release @lsb_mutex before the caller acquires the connection @mutex
       </li>
     
       <li class="entry-summary">
-        <a href="#read_into%28buf%3APointer%28UInt8%29%2Clength%3ALibC%3A%3ASizeT%2Cdata_flags%3APointer%28UInt32%29%29%3ALibC%3A%3ASSizeT-instance-method" class="signature"><strong>#read_into</strong>(buf : Pointer(UInt8), length : LibC::SizeT, data_flags : Pointer(UInt32)) : LibC::SSizeT</a>
+        <a href="#read_into%28buf%3APointer%28UInt8%29%2Clength%3ALibC%3A%3ASizeT%2Cdata_flags%3APointer%28UInt32%29%29%3ALibNghttp2%3A%3ASSizeT-instance-method" class="signature"><strong>#read_into</strong>(buf : Pointer(UInt8), length : LibC::SizeT, data_flags : Pointer(UInt32)) : LibNghttp2::SSizeT</a>
         
           <div class="summary"><p>read_into fills <em>buf</em> with up to <em>length</em> bytes from the queue.</p></div>
         
@@ -843,7 +843,7 @@ always release @lsb_mutex before the caller acquires the connection @mutex
       <br/>
       <div>
         
-          [<a href="https://github.com/kojix2/grpc/blob/aaa2eed7c26edbfc3239c9a84f660311235bfdce/src/grpc/transport/http2_client_connection.cr#L282" target="_blank">View source</a>]
+          [<a href="https://github.com/kojix2/grpc/blob/f0ce5f254fea24febfb147c30ffe5af8f978da96/src/grpc/transport/http2_client_connection.cr#L282" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -880,7 +880,7 @@ always release @lsb_mutex before the caller acquires the connection @mutex
       <br/>
       <div>
         
-          [<a href="https://github.com/kojix2/grpc/blob/aaa2eed7c26edbfc3239c9a84f660311235bfdce/src/grpc/transport/http2_client_connection.cr#L355" target="_blank">View source</a>]
+          [<a href="https://github.com/kojix2/grpc/blob/f0ce5f254fea24febfb147c30ffe5af8f978da96/src/grpc/transport/http2_client_connection.cr#L355" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -896,7 +896,7 @@ always release @lsb_mutex before the caller acquires the connection @mutex
       <br/>
       <div>
         
-          [<a href="https://github.com/kojix2/grpc/blob/aaa2eed7c26edbfc3239c9a84f660311235bfdce/src/grpc/transport/http2_client_connection.cr#L338" target="_blank">View source</a>]
+          [<a href="https://github.com/kojix2/grpc/blob/f0ce5f254fea24febfb147c30ffe5af8f978da96/src/grpc/transport/http2_client_connection.cr#L338" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -912,7 +912,7 @@ always release @lsb_mutex before the caller acquires the connection @mutex
       <br/>
       <div>
         
-          [<a href="https://github.com/kojix2/grpc/blob/aaa2eed7c26edbfc3239c9a84f660311235bfdce/src/grpc/transport/http2_client_connection.cr#L350" target="_blank">View source</a>]
+          [<a href="https://github.com/kojix2/grpc/blob/f0ce5f254fea24febfb147c30ffe5af8f978da96/src/grpc/transport/http2_client_connection.cr#L350" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -928,17 +928,17 @@ always release @lsb_mutex before the caller acquires the connection @mutex
       <br/>
       <div>
         
-          [<a href="https://github.com/kojix2/grpc/blob/aaa2eed7c26edbfc3239c9a84f660311235bfdce/src/grpc/transport/http2_client_connection.cr#L302" target="_blank">View source</a>]
+          [<a href="https://github.com/kojix2/grpc/blob/f0ce5f254fea24febfb147c30ffe5af8f978da96/src/grpc/transport/http2_client_connection.cr#L302" target="_blank">View source</a>]
         
       </div>
     </div>
   
-    <div class="entry-detail" id="read_into(buf:Pointer(UInt8),length:LibC::SizeT,data_flags:Pointer(UInt32)):LibC::SSizeT-instance-method">
+    <div class="entry-detail" id="read_into(buf:Pointer(UInt8),length:LibC::SizeT,data_flags:Pointer(UInt32)):LibNghttp2::SSizeT-instance-method">
       <div class="signature">
         
-        def <strong>read_into</strong>(buf : Pointer(UInt8), length : LibC::SizeT, data_flags : Pointer(UInt32)) : LibC::SSizeT
+        def <strong>read_into</strong>(buf : Pointer(UInt8), length : LibC::SizeT, data_flags : Pointer(UInt32)) : LibNghttp2::SSizeT
 
-        <a class="method-permalink" href="#read_into%28buf%3APointer%28UInt8%29%2Clength%3ALibC%3A%3ASizeT%2Cdata_flags%3APointer%28UInt32%29%29%3ALibC%3A%3ASSizeT-instance-method">#</a>
+        <a class="method-permalink" href="#read_into%28buf%3APointer%28UInt8%29%2Clength%3ALibC%3A%3ASizeT%2Cdata_flags%3APointer%28UInt32%29%29%3ALibNghttp2%3A%3ASSizeT-instance-method">#</a>
       </div>
       
         <div class="doc">
@@ -952,7 +952,7 @@ Called from DATA_READ_CB_LIVE while the connection @mutex is held.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/kojix2/grpc/blob/aaa2eed7c26edbfc3239c9a84f660311235bfdce/src/grpc/transport/http2_client_connection.cr#L378" target="_blank">View source</a>]
+          [<a href="https://github.com/kojix2/grpc/blob/f0ce5f254fea24febfb147c30ffe5af8f978da96/src/grpc/transport/http2_client_connection.cr#L378" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -968,7 +968,7 @@ Called from DATA_READ_CB_LIVE while the connection @mutex is held.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/kojix2/grpc/blob/aaa2eed7c26edbfc3239c9a84f660311235bfdce/src/grpc/transport/http2_client_connection.cr#L366" target="_blank">View source</a>]
+          [<a href="https://github.com/kojix2/grpc/blob/f0ce5f254fea24febfb147c30ffe5af8f978da96/src/grpc/transport/http2_client_connection.cr#L366" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -984,7 +984,7 @@ Called from DATA_READ_CB_LIVE while the connection @mutex is held.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/kojix2/grpc/blob/aaa2eed7c26edbfc3239c9a84f660311235bfdce/src/grpc/transport/http2_client_connection.cr#L332" target="_blank">View source</a>]
+          [<a href="https://github.com/kojix2/grpc/blob/f0ce5f254fea24febfb147c30ffe5af8f978da96/src/grpc/transport/http2_client_connection.cr#L332" target="_blank">View source</a>]
         
       </div>
     </div>
