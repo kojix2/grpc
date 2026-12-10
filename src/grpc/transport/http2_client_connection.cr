@@ -376,7 +376,7 @@ module GRPC
       # or returns NGHTTP2_ERR_DEFERRED when no data is available yet.
       # Called from DATA_READ_CB_LIVE while the connection @mutex is held.
       def read_into(buf : UInt8*, length : LibC::SizeT,
-                    data_flags : UInt32*) : LibC::SSizeT
+                    data_flags : UInt32*) : LibNghttp2::SSizeT
         @lsb_mutex.synchronize do
           advance_current_if_exhausted
           if @current.nil?
@@ -395,7 +395,7 @@ module GRPC
 
       # Returns nil when the next chunk was loaded into @current (caller should copy).
       # Returns an early-exit value (0 for EOF, ERR_DEFERRED) when no data is available.
-      private def load_next_chunk(data_flags : UInt32*) : LibC::SSizeT?
+      private def load_next_chunk(data_flags : UInt32*) : LibNghttp2::SSizeT?
         if @deque.empty?
           if @closed
             @deferred = false
@@ -420,7 +420,7 @@ module GRPC
       end
 
       private def copy_from_current(cur : IO::Memory, buf : UInt8*, length : LibC::SizeT,
-                                    data_flags : UInt32*) : LibC::SSizeT
+                                    data_flags : UInt32*) : LibNghttp2::SSizeT
         to_copy = Math.min(length.to_i, (cur.size - cur.pos).to_i).to_i
         # nghttp2 data callbacks must not return 0 unless signaling EOF.
         # Returning 0 with no EOF can trigger PROTOCOL_ERROR on the peer.
@@ -1134,7 +1134,7 @@ module GRPC
 
       protected def read_live_send_data(stream_id : Int32, buf : UInt8*,
                                         length : LibC::SizeT,
-                                        data_flags : UInt32*) : LibC::SSizeT
+                                        data_flags : UInt32*) : LibNghttp2::SSizeT
         ps = @pending_streams[stream_id]?
         lsb = ps.try &.live_send_buf
         return LibNghttp2::ERR_CALLBACK_FAILURE.to_i64 unless lsb

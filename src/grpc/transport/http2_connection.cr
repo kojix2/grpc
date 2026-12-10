@@ -323,7 +323,7 @@ module GRPC
         raise ConnectionError.new("HTTP/2 send failed: #{ex.message}")
       end
 
-      protected def session_mem_send(data_ptr : UInt8**) : LibC::SSizeT
+      protected def session_mem_send(data_ptr : UInt8**) : LibNghttp2::SSizeT
         LibNghttp2.session_mem_send(@session, data_ptr)
       end
 

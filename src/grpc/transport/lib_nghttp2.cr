@@ -1,5 +1,12 @@
 @[Link("nghttp2", pkg_config: "libnghttp2")]
 lib LibNghttp2
+  # nghttp2_ssize is a signed pointer-sized integer on Windows.
+  {% if flag?(:win32) %}
+    alias SSizeT = LibC::IntPtrT
+  {% else %}
+    alias SSizeT = LibC::SSizeT
+  {% end %}
+
   # Opaque session type
   type Session = Void
   type SessionCallbacks = Void
@@ -106,7 +113,7 @@ lib LibNghttp2
   # ---- Callback type aliases ----
 
   # ssize_t send_callback(session, data, length, flags, user_data)
-  alias SendCallback = (Session*, UInt8*, LibC::SizeT, Int32, Void*) -> LibC::SSizeT
+  alias SendCallback = (Session*, UInt8*, LibC::SizeT, Int32, Void*) -> SSizeT
 
   # int on_frame_recv_callback(session, frame, user_data)
   alias OnFrameRecvCallback = (Session*, Void*, Void*) -> Int32
@@ -127,7 +134,7 @@ lib LibNghttp2
   alias OnStreamCloseCallback = (Session*, Int32, UInt32, Void*) -> Int32
 
   # ssize_t data_source_read_callback(session, stream_id, buf, length, data_flags, source, user_data)
-  alias DataSourceReadCallback = (Session*, Int32, UInt8*, LibC::SizeT, UInt32*, DataSource*, Void*) -> LibC::SSizeT
+  alias DataSourceReadCallback = (Session*, Int32, UInt8*, LibC::SizeT, UInt32*, DataSource*, Void*) -> SSizeT
 
   # ---- Session Callbacks API ----
 
@@ -196,11 +203,11 @@ lib LibNghttp2
 
   fun session_mem_recv = nghttp2_session_mem_recv(
     session : Session*, data : UInt8*, datalen : LibC::SizeT,
-  ) : LibC::SSizeT
+  ) : SSizeT
 
   fun session_mem_send = nghttp2_session_mem_send(
     session : Session*, data_ptr : UInt8**,
-  ) : LibC::SSizeT
+  ) : SSizeT
 
   fun session_want_read = nghttp2_session_want_read(session : Session*) : Int32
   fun session_want_write = nghttp2_session_want_write(session : Session*) : Int32
